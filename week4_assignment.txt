@@ -1,0 +1,80 @@
+CREATE TABLE restaurants (
+    restaurant_id INT PRIMARY KEY AUTO_INCREMENT,
+    restaurant_name VARCHAR(50),
+    open_time TIME
+);
+
+CREATE TABLE food_orders (
+    order_id INT PRIMARY KEY AUTO_INCREMENT,
+    customer_name VARCHAR(50),
+    restaurant_id INT,
+    order_amount INT,
+    FOREIGN KEY (restaurant_id) REFERENCES restaurants(restaurant_id)
+);
+
+-- Insert data
+INSERT INTO restaurants (restaurant_name, open_time) VALUES
+('Spice Hub', '09:00:00'),
+('Food Street', '11:30:00'),
+('Urban Bites', '18:00:00');
+
+INSERT INTO food_orders (customer_name, restaurant_id, order_amount) VALUES
+('Aakash', 1, 450),
+('Neha', 1, 600),
+('Rahul', 3, 600),
+('Sneha', 2, 350),
+('Vikram', 3, 500),
+('Arjun', 2, 700),
+('Pooja', 1, 550);
+
+--  TIME Function
+SELECT 
+    restaurant_name,
+    open_time,
+    HOUR(open_time) AS opening_hour
+FROM restaurants;
+
+--  ROW_NUMBER
+SELECT 
+    customer_name,
+    order_amount,
+    ROW_NUMBER() OVER (ORDER BY order_amount DESC) AS row_num
+FROM food_orders;
+
+--  RANK
+SELECT 
+    customer_name,
+    order_amount,
+    RANK() OVER (ORDER BY order_amount DESC) AS rank_val
+FROM food_orders;
+
+--  DENSE_RANK
+SELECT 
+    customer_name,
+    order_amount,
+    DENSE_RANK() OVER (ORDER BY order_amount DESC) AS dense_rank_val
+FROM food_orders;
+
+--  PARTITION BY (Restaurant-wise ranking)
+SELECT 
+    customer_name,
+    restaurant_id,
+    order_amount,
+    RANK() OVER (PARTITION BY restaurant_id ORDER BY order_amount DESC) AS restaurant_rank
+FROM food_orders;
+
+--  FIRST_VALUE
+SELECT 
+    customer_name,
+    restaurant_id,
+    order_amount,
+    FIRST_VALUE(customer_name)
+        OVER (PARTITION BY restaurant_id ORDER BY order_amount DESC) AS highest_spender
+FROM food_orders;
+
+--  PERCENT_RANK
+SELECT 
+    customer_name,
+    order_amount,
+    PERCENT_RANK() OVER (ORDER BY order_amount) AS percent_rank_val
+FROM food_orders;

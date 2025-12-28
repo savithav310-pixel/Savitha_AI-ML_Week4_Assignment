@@ -1,0 +1,58 @@
+restaurant_name	open_time	opening_hour
+Spice Hub	09:00:00	9
+Food Street	11:30:00	11
+Urban Bites	18:00:00	18
+
+customer_name	order_amount	row_num
+Arjun	700	1
+Neha	600	2
+Rahul	600	3
+Pooja	550	4
+Vikram	500	5
+Aakash	450	6
+Sneha	350	7
+
+customer_name	order_amount	rank_val
+Arjun	700	1
+Neha	600	2
+Rahul	600	2
+Pooja	550	4
+Vikram	500	5
+Aakash	450	6
+Sneha	350	7
+
+customer_name	order_amount	dense_rank_val
+Arjun	700	1
+Neha	600	2
+Rahul	600	2
+Pooja	550	3
+Vikram	500	4
+Aakash	450	5
+Sneha	350	6
+
+customer_name	restaurant_id	order_amount	restaurant_rank
+Neha	1	600	1
+Pooja	1	550	2
+Aakash	1	450	3
+Arjun	2	700	1
+Sneha	2	350	2
+Rahul	3	600	1
+Vikram	3	500	2
+
+customer_name	restaurant_id	order_amount	highest_spender
+Neha	1	600	Neha
+Pooja	1	550	Neha
+Aakash	1	450	Neha
+Arjun	2	700	Arjun
+Sneha	2	350	Arjun
+Rahul	3	600	Rahul
+Vikram	3	500	Rahul
+
+customer_name	order_amount	percent_rank_val
+Sneha	350	0
+Aakash	450	0.16666666666666666
+Vikram	500	0.3333333333333333
+Pooja	550	0.5
+Neha	600	0.6666666666666666
+Rahul	600	0.6666666666666666
+Arjun	700	1
